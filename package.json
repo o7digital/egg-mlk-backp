@@ -6,9 +6,19 @@
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
-    "check": "node --check public/assets/demo-data.js && node --check public/assets/app.js && node --check scripts/serve.mjs"
+    "check": "node scripts/check.mjs",
+    "accounts:setup": "node scripts/provision-accounts.mjs",
+    "test": "node --test tests/security.test.mjs",
+    "test:browser": "node tests/auth-browser.cjs && node tests/payroll-browser.cjs"
   },
   "engines": {
-    "node": ">=18"
+    "node": "24.x"
+  },
+  "dependencies": {
+    "better-auth": "1.7.30",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
   }
 }

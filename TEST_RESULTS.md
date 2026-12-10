@@ -1,37 +1,28 @@
-# Demo verification — December 9, 2026
+# Verification — private demo, December 9, 2026
 
-## Local checks
+## Verified locally
 
-- Environment: Node.js 26.5.1; no application dependencies installed.
-- `npm run check`: passed for both browser scripts and the local HTTP server.
-- Actual local URL: `http://localhost:4173`, opened in Firefox on macOS.
-- Automated browser verification: 15 scenario groups passed in a fresh Playwright Firefox context against the running server.
-- HTTP: index and all three assets returned 200; JavaScript MIME types verified.
-- Overview: four KPIs and three restaurant totals verified. Current period: $12,587.50, 631 paid hours, 21 overtime hours, eight employees. Previous period: $11,991.50, 603 paid hours, 16 overtime hours, eight employees.
-- Employee details: all eight employees opened in both periods; regular/overtime hours, hourly rates, reported amounts, active/former status and both historical periods verified. Close button and Escape verified.
-- Employees, Timekeeping and Review queue: both periods, all restaurants and each individual restaurant, table values, name/ID search, and no-results states verified.
-- CSV downloads: selected period + restaurant + employee ID, no-results export, and review-only export verified against the displayed records. Quoted columns, numeric amounts and CRLF line endings parsed successfully.
-- Archive simulation: final delivery, NCR disconnect, retry while disconnected, retained access to former employee history, and reconnect verified. The UI explicitly identifies the connection as simulated.
-- Layout: all five navigation views and the employee drawer checked at 1440px and 390px. No horizontal page overflow; wide tables scroll within their container. Desktop and mobile screenshots inspected.
-- Browser: no JavaScript errors, console errors or failed network requests.
-- Branding update: the exact `public/brand/el-gallo-giro-logo.png` asset from `o7digital/egg-planner` replaces the menu monogram. The copied file's SHA-256 matches the source. The image loads at its original 406×251 resolution, keeps its aspect ratio and fits the viewport at both tested sizes. Local and production browser checks include the logo.
+- `npm run check`: all browser, server and test scripts pass syntax checks.
+- `npm test`: seven integration tests pass against the real auth store. They cover anonymous access, closed registration, CSRF/origin validation, forced password change, weak/incorrect passwords, role restrictions, forged cookies, filtered server exports, administrator password reset, session revocation, expired temporary credentials and database-backed rate limiting.
+- Firefox: all three requested accounts sign in with the expected role and are redirected to the mandatory password change. Their temporary passwords remain unchanged for delivery.
+- Firefox: an isolated test viewer completes password change, sees eight employee records, cannot access administration, signs out, and remains signed out after browser Back.
+- Firefox: an isolated test administrator opens System setup, sees the account list, resets a test user's password and dismisses the one-time credential. HTTPS cookie flags are also checked when running against production.
+- Login and System setup checked at 1440px and 390px with no horizontal page overflow; screenshots inspected.
+- The fifteen existing payroll scenario groups pass with an authenticated Firefox session: both periods, all eight profiles, restaurant/name/ID filters, empty results, CSV content and filtered scope, final delivery and disconnect/reconnect simulations, retained history, drawer Close/Escape, desktop/mobile layouts, no JavaScript errors or failed application requests.
+- `npm audit` after installation: zero known vulnerabilities in the resolved dependencies.
+- Both earlier static deployment URLs tested redirect to Vercel authentication rather than exposing the old demo anonymously.
 
-## Deployment
+## Production delivery
 
-- Dedicated Vercel project: `olivier-steineur/gallo-giro-payroll-demo`.
-- `vercel build --prod --scope olivier-steineur`: passed with the supplied static configuration.
-- Production URL: https://gallo-giro-payroll-demo.vercel.app (HTTP 200 without authentication).
-- Target: production. Status: READY. Framework: Other / static HTML, CSS and JavaScript. Vercel reports a 0ms build step for the uploaded static output.
-- Tested deployment: `dpl_EGDsw6jLtEB4ixHZgEwjHAocjJiJ`, https://gallo-giro-payroll-demo-6e7mptnc3-olivier-steineur.vercel.app. Application source commit: `1c8fba1`.
-- Built output contains exactly the five public files, including the logo; build and public production checksums match their source files. The logo returns HTTP 200 with `image/png`. No private project or environment files are included in that output.
-- The same 15 browser scenario groups passed against the public production URL in a fresh Firefox context without Vercel authentication or a protection bypass. This includes both periods, all employee profiles, filters, CSV downloads, NCR simulation, all five screens at 1440px/390px, and no browser errors or failed requests.
-- Public production URL also opened explicitly in the macOS Firefox application; production mobile screenshot inspected.
-- GitHub remote: https://github.com/o7digital/egg-mlk-backp, delivery branch `codex/gallo-giro-payroll-demo`. The new Vercel project is connected to this repository.
-- Post-deploy error scan: `vercel logs ... --level error --since 1h` returned no logs. This is a static site with no server functions. Persistent monitoring and drains were not configured as part of the demo.
+- Project: `olivier-steineur/gallo-giro-payroll-demo`.
+- Public entry: https://gallo-giro-payroll-demo.vercel.app.
+- Updated authenticated production deployment and post-deploy browser verification: pending this delivery.
 
-## Limits
+## Boundaries
 
-- Only fictional fixtures are included. No live NCR, SQL Server, authentication, backup or payroll integration is implemented or tested.
-- CSV structure and downloaded contents were verified; opening the file in desktop Microsoft Excel was not tested. This is CSV, not XLSX.
-- Simulated connection/archive status is held in browser memory and resets on reload.
-- Browser checks cover Firefox desktop and a 390px viewport, not a physical phone or other browser engines.
+- Real authentication only. Payroll fixtures remain fictional; there is no Windows, SQL Server or NCR connection.
+- System setup is a planning screen. Connection fields are disabled and no SQL password is collected or saved.
+- CSV downloads and contents are verified; Microsoft Excel desktop is not exercised.
+- Browser coverage: Firefox at desktop and mobile viewport sizes, not a physical phone.
+- No automated email or password-reset email service is configured. Super administrators can reset other accounts; recovering the sole super administrator requires the operator.
+- Authentication uses a dedicated free Neon Postgres resource. SQL Server migration and Windows operations require the separate work described in WINDOWS_SERVER_PLAN.md.

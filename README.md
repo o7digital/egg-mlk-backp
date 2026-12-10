@@ -1,59 +1,77 @@
-# Gallo Giro | Employee & Payroll Archive — Demo
+# Gallo Giro | Employee & Payroll Archive — Private demo
 
-Prototype interactif en anglais, repris du dernier mockup O7 Digital Consulting. Le but est de présenter à Miguel et Chris la consultation indépendante de l’historique MenuLink, même après l’arrêt de la réplication NCR.
+Démo en anglais issue du ZIP fourni, avec le logo repris de [egg-planner](https://github.com/o7digital/egg-planner/blob/2977440/public/brand/el-gallo-giro-logo.png). L'interface et les parcours de paie sont conservés ; l'accès utilise maintenant une authentification réelle côté serveur.
 
-## Démarrage local (Node.js 18+)
+Démo : **https://gallo-giro-payroll-demo.vercel.app**. Dépôt : [o7digital/egg-mlk-backp](https://github.com/o7digital/egg-mlk-backp), branche `codex/gallo-giro-payroll-demo`. Projet Vercel : `olivier-steineur/gallo-giro-payroll-demo`.
+
+## Accès
+
+Trois comptes nominatifs ont été provisionnés : Miguel et Chris en consultation, Olivier en super administrateur. Les identités de provisionnement restent dans `.local/accounts.json`, hors Git. Les mots de passe temporaires sont aléatoires, valables sept jours et doivent être remplacés avant tout accès aux fiches ou aux exports. Ils sont remis dans un fichier privé sur l'ordinateur d'Olivier, jamais dans le dépôt.
+
+Le super administrateur dispose du menu **System setup**, du plan Windows / SQL Server et de la liste des comptes. Il peut réinitialiser le mot de passe d'un autre utilisateur ; les sessions de celui-ci sont alors révoquées immédiatement. Le nouveau mot de passe n'est affiché qu'une fois. Le changement de son propre mot de passe se fait par **Change password**.
+
+Pas d'inscription publique ni d'envoi automatique d'email. En cas de perte du mot de passe du super administrateur, une intervention de l'exploitant sur le stockage d'authentification sera nécessaire ; aucun accès de secours public n'est fourni.
+
+## Sécurité et données
+
+Better Auth gère le hachage des mots de passe, les sessions et les cookies HttpOnly / SameSite=Lax, Secure sur HTTPS. Une session dure au maximum huit heures. La limitation des connexions est stockée en base (dix tentatives par minute et par adresse client). Les POST exigent l'origine publique exacte et un corps JSON.
+
+Le HTML du dashboard et les fixtures sont hors de `public/`. Les données et les exports passent par des endpoints vérifiant la session et le changement de mot de passe. Les opérations d'administration vérifient également le rôle côté serveur. Les réponses portent `private, no-store`, une politique CSP et une protection contre l'intégration en iframe.
+
+Une base Neon Postgres dédiée, `gallo-giro-demo-auth`, conserve uniquement l'identité, les sessions, les compteurs et les événements d'accès de la démo. Son plan Marketplace est gratuit. Aucun accès au serveur Windows ou à SQL Server n'est effectué. Les montants et les employés sont fictifs ; la simulation NCR reste en mémoire dans le navigateur. Ceci n'est pas un moteur de paie ou un outil de versement.
+
+## Démarrage local
+
+Node.js 24 LTS recommandé. Installer les dépendances et fournir les variables privées :
+
+```bash
+npm ci
+vercel link --yes --project gallo-giro-payroll-demo --scope olivier-steineur
+vercel env pull .env.local --yes --environment development --scope olivier-steineur
+```
+
+Le serveur doit disposer de `DEMO_AUTH_DATABASE_URL` et d'un `BETTER_AUTH_SECRET` d'au moins 32 caractères. `.env.example` décrit les clés. Le script `npm run accounts:setup` peut initialiser le schéma et les comptes depuis un fichier privé `.local/accounts.json` contenant des objets `email`, `name`, `role` (`viewer` ou `super_admin`). Il génère un secret local manquant et préserve les comptes existants ; aucun provisionnement n'a lieu au démarrage HTTP. Les nouveaux identifiants sont enregistrés dans `Downloads/Gallo_Giro_Demo_Acces_Temporaires.txt`, avec des droits de fichier limités au propriétaire.
 
 ```bash
 npm run check
+npm test
 npm run dev
-```
-
-Ouvrir http://localhost:4173. Aucune dépendance npm à installer. On peut également ouvrir directement `public/index.html` dans un navigateur.
-
-Sur macOS, ouvrir la démo avec Firefox :
-
-```bash
 open -a Firefox http://localhost:4173
 ```
 
-## Dépôt et projet retenus
+Le serveur charge `.env.local`. `AUTH_BASE_URL` peut remplacer l'origine locale ; la production utilise l'URL publique ci-dessus. Un secret ou une base manquante bloque l'accès aux pages protégées. Ouvrir directement le HTML avec une URL `file:` ne permet plus d'utiliser la démo.
 
-Le ZIP fourni est installé à la racine du dépôt existant [o7digital/egg-mlk-backp](https://github.com/o7digital/egg-mlk-backp), dans `/Users/oliviersteineur/EGG-MlK-HR`. La branche de livraison est `codex/gallo-giro-payroll-demo`.
+Les secrets Production sont gérés dans Vercel. Un `vercel env pull` peut remplacer `.env.local` et ne restitue pas les secrets sensibles Production : ne pas écraser un secret local sans l'avoir conservé séparément.
 
-La démo publique vérifiée est disponible sur **https://gallo-giro-payroll-demo.vercel.app**.
+## Vérifications
 
-Le projet Vercel dédié est `gallo-giro-payroll-demo`, dans l'équipe `olivier-steineur`, et est connecté au dépôt GitHub ci-dessus. L'interface, les données fictives et les comportements du ZIP sont conservés. Les consignes d'origine sont archivées dans `CODEX_INSTRUCTIONS.md` ; le choix de dépôt effectué dans cette conversation prévaut sur la proposition d'en créer un autre.
-
-## Déploiement statique
-
-Le dossier `public/` est autonome. Il peut être servi par Nginx, Apache, ou un hébergement de sites statiques. Sur Vercel, le preset est **Other**, le dossier de sortie est `public`, et les commandes d'installation et de build sont vides, conformément à `vercel.json`. Aucun bundle ni dépendance applicative n'est nécessaire.
-
-Pour relier une nouvelle copie locale au projet existant et redéployer avec la CLI Vercel authentifiée :
+`npm test` lance les tests d'intégration HTTP contre le stockage d'authentification configuré et crée uniquement des comptes de vérification temporaires, supprimés à la fin. Pour les tests Firefox, installer son moteur Playwright si nécessaire, puis :
 
 ```bash
-vercel link --yes --project gallo-giro-payroll-demo --scope olivier-steineur
-vercel project inspect --scope olivier-steineur --non-interactive
+node scripts/browser-fixture.mjs
+npm run test:browser
+node scripts/browser-fixture.mjs --cleanup
+```
+
+Les tests de navigateur utilisent les trois identifiants privés pour vérifier le premier accès, sans modifier leurs mots de passe. Ils exercent le changement de mot de passe et la réinitialisation sur deux comptes de vérification distincts. Les fichiers de session restent dans `.local/` ; ne pas les publier. Le paramètre `DEMO_URL` permet de vérifier une URL déployée. Voir `TEST_RESULTS.md`.
+
+## Déploiement
+
+Cette version possède une fonction serveur ; elle ne doit plus être publiée comme un simple dossier statique. `vercel.json` utilise `npm ci`, `npm run check`, les assets publics et `api/index.js`, avec des réécritures pour les routes protégées.
+
+```bash
 npm run check
+npm test
+vercel project inspect --scope olivier-steineur --non-interactive
 vercel pull --yes --environment=production --scope olivier-steineur
 vercel build --prod --scope olivier-steineur
 vercel deploy --prebuilt --prod --scope olivier-steineur
 ```
 
-Vérifier ensuite les cinq écrans, les fiches et l'export depuis l'URL publique dans une session Firefox sans connexion Vercel. Les fichiers `.vercel/` et `.env*` sont ignorés par Git. Les résultats de vérification sont consignés dans `TEST_RESULTS.md`.
+Configurer `BETTER_AUTH_SECRET` en secret Production avant le premier déploiement, et connecter le stockage d'authentification au projet. Les previews sans configuration échouent sans donner accès aux données. Vérifier l'URL publique dans Firefox sans session Vercel, puis les trois rôles et les exports.
 
-## Contenu
+## Windows Server et SQL Server
 
-- `public/index.html` : structure des écrans et navigation.
-- `public/assets/styles.css` : design responsive, identique au mockup de référence.
-- `public/assets/demo-data.js` : huit employés fictifs, trois sites, deux périodes de paie.
-- `public/assets/app.js` : filtres, fiches individuelles, indicateurs, export CSV et simulation NCR.
-- `public/brand/el-gallo-giro-logo.png` : logo El Gallo Giro repris à l'identique du dashboard [o7digital/egg-planner](https://github.com/o7digital/egg-planner/blob/2977440/public/brand/el-gallo-giro-logo.png), affiché dans le menu sur ordinateur et mobile.
-- `scripts/serve.mjs` : petit serveur HTTP local de développement.
-- `CODEX_INSTRUCTIONS.md` : consignes de mise en place, de tests et de déploiement.
+[WINDOWS_SERVER_PLAN.md](WINDOWS_SERVER_PLAN.md) décrit l'architecture cible, les paramètres à confirmer avec Chris et les étapes de mise en place. Les champs **System setup** sont des repères de préparation, désactivés dans cette démo. Le serveur Node est portable ; le déploiement Windows, l'adaptateur SQL Server et la validation des données restent à implémenter.
 
-## Périmètre
-
-Démo front-end uniquement. Les montants, noms, sites, événements et statuts sont fictifs. Il n’y a ni authentification réelle, ni API, ni accès SQL Server, ni réplication, ni sauvegarde réelle. Les calculs de démonstration ne sont pas un moteur de paie. L’export fourni est CSV (ouvrable dans Excel), pas un fichier XLSX natif. Le statut de déconnexion est une simulation en mémoire et se réinitialise au rechargement de la page.
-
-La production sera un projet séparé : SQL Server pérenne sous le contrôle de Gallo Giro, archive historique protégée, API sécurisée et accès RH autorisés. Aucune donnée réelle ni document NCR confidentiel ne doit être ajouté au dépôt de démonstration.
+`CODEX_INSTRUCTIONS.md` conserve les consignes initiales du ZIP. Les demandes ultérieures d'authentification et de préparation Windows expliquent l'ajout du serveur et remplacent la contrainte initiale de publication purement statique.

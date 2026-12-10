@@ -21,6 +21,7 @@
 <button data-page="timekeeping">◷ &nbsp; Timekeeping</button>
 <button data-page="exceptions">! &nbsp; Review queue</button>
 <button data-page="sync">⇄ &nbsp; Archive status</button>
+<button data-page="system" id="system-nav" hidden>⚙ &nbsp; System setup</button>
 </nav>
 </div>
 <div class="sidefoot">GALLO GIRO / SQL ARCHIVE<br>Independent historical archive · Demo<br>Powered by O7 Digital Consulting</div>
@@ -31,7 +32,9 @@
 </div>
 <div class="profile">
 <div class="avatar">GG</div>
-<span>Payroll administrator</span>
+<span id="session-user"></span>
+<a class="account-action" href="/change-password.html">Change password</a>
+<button class="plain" id="logout" type="button">Sign out</button>
 </div>
 </header>
 <div class="content">
@@ -42,7 +45,7 @@
 </div>
 <span class="demo">DEMO · FICTIONAL DATA</span>
 </div>
-<div class="controls">
+<div class="controls" id="payroll-controls">
 <div class="control">
 <label for="period">Pay period</label>
 <select id="period">
@@ -127,6 +130,17 @@
 <div class="notice">Production data availability, source export frequency and historical backfill must be confirmed with NCR. This demonstration does not connect to payroll systems or modify source tables.</div>
 </div>
 </section>
+<section id="system" class="screen">
+<div class="panel setup-intro"><div><div class="eyebrow">DEPLOYMENT PLANNING</div><h2>Windows Server &amp; SQL Server</h2><p class="sub">Prepare the future installation with Chris. The demo uses fictional records and does not connect to your Windows server.</p></div><span class="demo">NOT CONNECTED</span></div>
+<div class="setup-flow" aria-label="Planned architecture"><div><b>1. Private portal</b><span>HTTPS · signed-in users</span></div><span>→</span><div><b>2. Windows Server</b><span>IIS reverse proxy · Node.js API</span></div><span>→</span><div><b>3. Microsoft SQL Server</b><span>Read-only payroll archive access</span></div></div>
+<div class="split setup-columns">
+<div class="panel"><h2>Server connection plan</h2><p class="sub">Planning fields only. Live connection testing and saving credentials will be implemented when the server is ready.</p>
+<fieldset class="setup-fields" disabled><label>Windows host / instance<input placeholder="Confirm with Chris · e.g. GG-SQL01"></label><label>Archive database<input placeholder="Confirm database name"></label><label>SQL Server TCP port<input value="1433"></label><label>Authentication<select><option>Dedicated service account · to confirm</option><option>Windows integrated authentication</option><option>SQL Server authentication</option></select></label><label>TLS encryption<input value="Required · trusted server certificate"></label><label>Payroll data permissions<input value="SELECT only · approved archive tables"></label></fieldset>
+<div class="notice">No SQL password is entered or stored in this demo. The production API will hold the database credentials on the server.</div></div>
+<div class="panel"><h2>Installation readiness</h2><div class="health"><div><span>Windows Server &amp; HTTPS domain</span><b>To confirm</b></div><div><span>SQL Server instance &amp; archive database</span><b>To confirm</b></div><div><span>NCR table mapping &amp; historical volumes</span><b>To validate</b></div><div><span>Archive backups &amp; restore test</span><b>To plan</b></div><div><span>Firewall &amp; service account</span><b>To configure</b></div></div><p class="sub setup-note">The archive must remain accessible after NCR replication ends. Production deployment and data validation are separate from this demo.</p><h2>Source tables to validate</h2><p class="sub">ST_Employees · ST_EmployeePayrollDay · ST_EmployeePunches · ST_EmpJobRates · ST_Jobs · ST_Sites</p></div>
+</div>
+<div class="panel"><h2>Demo access</h2><p class="sub">Super administrators can issue a new temporary password. Resetting a password signs out that user and requires another password change.</p><p id="users-error" class="auth-error" role="alert" hidden></p><div class="user-list" id="demo-users"></div><div id="reset-result" class="notice" hidden><b>Temporary password · shown once</b><p id="reset-email"></p><code id="reset-password"></code><p id="reset-expiry"></p><button id="dismiss-password" class="plain" type="button">Dismiss password</button></div></div>
+</section>
 <section class="panel tablepanel" id="records">
 <div class="panelhead">
 <div>
@@ -154,9 +168,8 @@
 <div class="drawerbody" id="drawerbody">
 </div>
 </div>
-<script defer src="./assets/demo-data.js">
-</script>
 <script defer src="./assets/app.js">
 </script>
+<script defer src="./assets/system-setup.js"></script>
 </body>
 </html>
