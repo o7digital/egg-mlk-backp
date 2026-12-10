@@ -16,7 +16,13 @@
 
 - Project: `olivier-steineur/gallo-giro-payroll-demo`.
 - Public entry: https://gallo-giro-payroll-demo.vercel.app.
-- Updated authenticated production deployment and post-deploy browser verification: pending this delivery.
+- Target: production. Status: READY. Commit: `aa7f711`. Deployment: `dpl_57DkSr3qszouvTp8aTdA7r8KUxio`, https://gallo-giro-payroll-demo-5mzqiswm0-olivier-steineur.vercel.app. One Node.js 24 function deployed in iad1; Vercel reports a 0ms build step for the uploaded prebuilt output.
+- Public entry redirects anonymous visitors to Sign in; direct requests for payroll data, exports, account administration and the previous public fixture URL return 401.
+- All five authentication browser scenario groups passed on the public production URL in a fresh Firefox context without Vercel authentication: responsive login, JavaScript-disabled fail-closed behavior, all three real accounts/roles, mandatory password change and viewer isolation, super administrator setup/reset and cookie flags. The fifteen payroll scenario groups also passed in an authenticated production session.
+- First production verification found a form initialization race. Both forms now declare POST and keep submit disabled until their event handlers are installed. A regression check covers disabled JavaScript. All three temporary credentials were rotated and all earlier sessions revoked before final successful verification; the private delivery file contains the replacement credentials.
+- Public build inspected: no static dashboard, no public payroll fixture and no private credential artifacts. Credential values were not committed to Git.
+- Post-deploy error-log scan returned no error logs. External monitoring/drains were not configured as part of this demo.
+- Temporary browser verification accounts and their sessions were removed after testing. Final account state is the three requested accounts, including one super administrator, each awaiting the first password change. The delivery file is restricted to its owner (mode 0600).
 
 ## Boundaries
 
