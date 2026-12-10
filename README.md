@@ -48,6 +48,7 @@ Vérifier ensuite les cinq écrans, les fiches et l'export depuis l'URL publique
 - `public/assets/styles.css` : design responsive, identique au mockup de référence.
 - `public/assets/demo-data.js` : huit employés fictifs, trois sites, deux périodes de paie.
 - `public/assets/app.js` : filtres, fiches individuelles, indicateurs, export CSV et simulation NCR.
+- `public/brand/el-gallo-giro-logo.png` : logo El Gallo Giro repris à l'identique du dashboard [o7digital/egg-planner](https://github.com/o7digital/egg-planner/blob/2977440/public/brand/el-gallo-giro-logo.png), affiché dans le menu sur ordinateur et mobile.
 - `scripts/serve.mjs` : petit serveur HTTP local de développement.
 - `CODEX_INSTRUCTIONS.md` : consignes de mise en place, de tests et de déploiement.
 
