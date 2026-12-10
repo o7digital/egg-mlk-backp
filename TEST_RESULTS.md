@@ -14,6 +14,7 @@
 - Archive simulation: final delivery, NCR disconnect, retry while disconnected, retained access to former employee history, and reconnect verified. The UI explicitly identifies the connection as simulated.
 - Layout: all five navigation views and the employee drawer checked at 1440px and 390px. No horizontal page overflow; wide tables scroll within their container. Desktop and mobile screenshots inspected.
 - Browser: no JavaScript errors, console errors or failed network requests.
+- Branding update: the exact `public/brand/el-gallo-giro-logo.png` asset from `o7digital/egg-planner` replaces the menu monogram. The copied file's SHA-256 matches the source. The image loads at its original 406×251 resolution, keeps its aspect ratio and fits the viewport at both tested sizes. Local and production browser checks include the logo.
 
 ## Deployment
 
@@ -21,8 +22,8 @@
 - `vercel build --prod --scope olivier-steineur`: passed with the supplied static configuration.
 - Production URL: https://gallo-giro-payroll-demo.vercel.app (HTTP 200 without authentication).
 - Target: production. Status: READY. Framework: Other / static HTML, CSS and JavaScript. Vercel reports a 0ms build step for the uploaded static output.
-- Tested deployment: `dpl_64iYfBBjR6mDAKyj2vTu7tvZkv46`, https://gallo-giro-payroll-demo-niy9hgmx0-olivier-steineur.vercel.app. Application source commit: `c08d42b`.
-- Built output contains exactly the four public files; checksums match their source files. No private project or environment files are included in that output.
+- Tested deployment: `dpl_EGDsw6jLtEB4ixHZgEwjHAocjJiJ`, https://gallo-giro-payroll-demo-6e7mptnc3-olivier-steineur.vercel.app. Application source commit: `1c8fba1`.
+- Built output contains exactly the five public files, including the logo; build and public production checksums match their source files. The logo returns HTTP 200 with `image/png`. No private project or environment files are included in that output.
 - The same 15 browser scenario groups passed against the public production URL in a fresh Firefox context without Vercel authentication or a protection bypass. This includes both periods, all employee profiles, filters, CSV downloads, NCR simulation, all five screens at 1440px/390px, and no browser errors or failed requests.
 - Public production URL also opened explicitly in the macOS Firefox application; production mobile screenshot inspected.
 - GitHub remote: https://github.com/o7digital/egg-mlk-backp, delivery branch `codex/gallo-giro-payroll-demo`. The new Vercel project is connected to this repository.
