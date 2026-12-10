@@ -6,11 +6,11 @@
 <img class="auth-logo" src="/brand/el-gallo-giro-logo.png" alt="El Gallo Giro" width="406" height="251">
 <p class="eyebrow">EMPLOYEE &amp; PAYROLL ARCHIVE</p>
 <h1>Welcome back</h1><p class="sub">Sign in with your assigned account to access the private demo.</p>
-<form id="auth-form" data-mode="login">
+<form id="auth-form" data-mode="login" method="post" action="/api/auth/sign-in/email">
 <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" required maxlength="254" autofocus>
 <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128">
 <p id="auth-error" class="auth-error" role="alert" hidden></p>
-<button class="primary" id="auth-submit" type="submit">Sign in</button>
+<button class="primary" id="auth-submit" type="submit" disabled>Sign in</button>
 </form>
 <p class="auth-help">Access is by invitation only. Contact Olivier Steineur if you need a new temporary password.</p>
 <div class="auth-footer"><span class="demo">PRIVATE DEMO · FICTIONAL DATA</span><p>Gallo Giro · Powered by O7 Digital Consulting</p></div>

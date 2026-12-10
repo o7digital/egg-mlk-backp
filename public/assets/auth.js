@@ -24,6 +24,7 @@ form.addEventListener('submit', async event => {
     window.location.assign('/');
   } catch (error) { message.textContent = error.message; message.hidden = false; } finally { submit.disabled = false; }
 });
+document.getElementById('auth-submit').disabled = false;
 if (form.dataset.mode === 'password') {
   fetch('/api/session').then(async response => {
     if (!response.ok) { window.location.replace('/login.html'); return; }

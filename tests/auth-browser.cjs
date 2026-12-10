@@ -17,6 +17,12 @@ let browser;
   const logo=page.getByRole('img',{name:'El Gallo Giro'}); await expect(logo).toBeVisible();
   for(const width of [1440,390]) { await page.setViewportSize({width,height:1000}); assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)); await page.screenshot({path:'/tmp/gallo-giro-auth-login-'+width+'.png',fullPage:true}); }
   console.log('PASS anonymous redirect and responsive login screen');
+  const noScript=await browser.newContext({javaScriptEnabled:false});
+  const noScriptPage=await noScript.newPage(); await noScriptPage.goto(url);
+  await expect(noScriptPage.locator('#auth-submit')).toBeDisabled();
+  assert.equal(await noScriptPage.locator('#auth-form').getAttribute('method'),'post');
+  assert.equal(await noScriptPage.locator('#auth-form').getAttribute('action'),'/api/auth/sign-in/email');
+  await noScript.close(); console.log('PASS sign-in fails closed without JavaScript and never defaults to GET');
 
   const credentials=await fs.readFile(path.join(os.homedir(),'Downloads/Gallo_Giro_Demo_Acces_Temporaires.txt'),'utf8');
   const accounts=[...credentials.matchAll(/Email: ([^\n]+)\nRole: ([^\n]+)\nTemporary password: ([^\n]+)/g)];

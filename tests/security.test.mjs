@@ -47,6 +47,7 @@ test('Authentication and authorization boundaries', async t => {
         const response = await anon(path); assert.equal(response.status, 401, path); assert.ok(!(await response.text()).includes('Maria Torres'));
       }
       const response = await anon('/login.html'); assert.equal(response.status, 200); assert.match(response.headers.get('cache-control'), /no-store/); assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+      const html = await response.text(); assert.match(html, /method="post"/); assert.match(html, /id="auth-submit"[^>]*disabled/);
     });
     await t.test('open registration, role assignment endpoints and cross-site requests are refused', async () => {
       assert.equal((await anon('/api/auth/sign-up/email', { email:'outsider@example.invalid', password:newPassword, name:'Outsider', role:'super_admin' })).status, 404);
