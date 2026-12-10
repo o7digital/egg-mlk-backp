@@ -21,7 +21,9 @@ open -a Firefox http://localhost:4173
 
 Le ZIP fourni est installé à la racine du dépôt existant [o7digital/egg-mlk-backp](https://github.com/o7digital/egg-mlk-backp), dans `/Users/oliviersteineur/EGG-MlK-HR`. La branche de livraison est `codex/gallo-giro-payroll-demo`.
 
-Le projet Vercel dédié est `gallo-giro-payroll-demo`, dans l'équipe `olivier-steineur`. L'interface, les données fictives et les comportements du ZIP sont conservés. Les consignes d'origine sont archivées dans `CODEX_INSTRUCTIONS.md` ; le choix de dépôt effectué dans cette conversation prévaut sur la proposition d'en créer un autre.
+La démo publique vérifiée est disponible sur **https://gallo-giro-payroll-demo.vercel.app**.
+
+Le projet Vercel dédié est `gallo-giro-payroll-demo`, dans l'équipe `olivier-steineur`, et est connecté au dépôt GitHub ci-dessus. L'interface, les données fictives et les comportements du ZIP sont conservés. Les consignes d'origine sont archivées dans `CODEX_INSTRUCTIONS.md` ; le choix de dépôt effectué dans cette conversation prévaut sur la proposition d'en créer un autre.
 
 ## Déploiement statique
 

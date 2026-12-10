@@ -19,7 +19,14 @@
 
 - Dedicated Vercel project: `olivier-steineur/gallo-giro-payroll-demo`.
 - `vercel build --prod --scope olivier-steineur`: passed with the supplied static configuration.
-- Public URL and production browser verification: pending delivery.
+- Production URL: https://gallo-giro-payroll-demo.vercel.app (HTTP 200 without authentication).
+- Target: production. Status: READY. Framework: Other / static HTML, CSS and JavaScript. Vercel reports a 0ms build step for the uploaded static output.
+- Tested deployment: `dpl_64iYfBBjR6mDAKyj2vTu7tvZkv46`, https://gallo-giro-payroll-demo-niy9hgmx0-olivier-steineur.vercel.app. Application source commit: `c08d42b`.
+- Built output contains exactly the four public files; checksums match their source files. No private project or environment files are included in that output.
+- The same 15 browser scenario groups passed against the public production URL in a fresh Firefox context without Vercel authentication or a protection bypass. This includes both periods, all employee profiles, filters, CSV downloads, NCR simulation, all five screens at 1440px/390px, and no browser errors or failed requests.
+- Public production URL also opened explicitly in the macOS Firefox application; production mobile screenshot inspected.
+- GitHub remote: https://github.com/o7digital/egg-mlk-backp, delivery branch `codex/gallo-giro-payroll-demo`. The new Vercel project is connected to this repository.
+- Post-deploy error scan: `vercel logs ... --level error --since 1h` returned no logs. This is a static site with no server functions. Persistent monitoring and drains were not configured as part of the demo.
 
 ## Limits
 
