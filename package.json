@@ -1,0 +1,14 @@
+{
+  "name": "gallo-giro-employee-payroll-archive-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "check": "node --check public/assets/demo-data.js && node --check public/assets/app.js && node --check scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

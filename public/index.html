@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallo Giro | Employee & Payroll Archive – Demo</title>
+<link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+<div class="brand">
+<div class="mark">GG</div>
+<div>Gallo Giro<small>CORPORATE PAYROLL</small>
+</div>
+</div>
+<div>
+<div class="navlabel">WORKSPACE</div>
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-page="overview">▦ &nbsp; Overview</button>
+<button data-page="employees">♙ &nbsp; Employees</button>
+<button data-page="timekeeping">◷ &nbsp; Timekeeping</button>
+<button data-page="exceptions">! &nbsp; Review queue</button>
+<button data-page="sync">⇄ &nbsp; Archive status</button>
+</nav>
+</div>
+<div class="sidefoot">GALLO GIRO / SQL ARCHIVE<br>Independent historical archive · Demo<br>Powered by O7 Digital Consulting</div>
+</aside>
+<main class="main">
+<header class="top">
+<div class="path">Corporate / <b id="breadcrumb">Payroll overview</b>
+</div>
+<div class="profile">
+<div class="avatar">GG</div>
+<span>Payroll administrator</span>
+</div>
+</header>
+<div class="content">
+<div class="head">
+<div>
+<h1 id="pagetitle">Payroll overview</h1>
+<div class="sub" id="pagedesc">Review labor costs, employee hours and payroll information across restaurants.</div>
+</div>
+<span class="demo">DEMO · FICTIONAL DATA</span>
+</div>
+<div class="controls">
+<div class="control">
+<label for="period">Pay period</label>
+<select id="period">
+<option value="current">Nov 23 – Dec 6, 2026</option>
+<option value="previous">Nov 9 – Nov 22, 2026</option>
+</select>
+</div>
+<div class="control">
+<label for="location">Restaurant</label>
+<select id="location">
+<option value="All">All restaurants</option>
+<option>Site 01</option>
+<option>Site 02</option>
+<option>Site 03</option>
+</select>
+</div>
+<button class="primary" id="export">↓ Export CSV</button>
+</div>
+<section id="overview" class="screen active">
+<div class="kpis" id="kpis">
+</div>
+<div class="split">
+<div class="panel">
+<h2>Payroll cost by restaurant</h2>
+<div class="sub">Reported pay amounts · selected period</div>
+<div class="bars" id="bars">
+</div>
+</div>
+<div class="panel">
+<h2>Archive status</h2>
+<div class="sub">Independent SQL archive · simulated status</div>
+<div class="health">
+<div>
+<span>
+<i class="dot">
+</i> NCR replication (simulated)</span>
+<b id="ncrstate">Receiving</b>
+</div>
+<div>
+<span>
+<i class="dot">
+</i> Permanent SQL Server archive</span>
+<b>Available</b>
+</div>
+<div>
+<span>Last NCR delivery (sample)</span>
+<b id="sampletime">Dec 8, 06:00</b>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="employees" class="screen">
+</section>
+<section id="timekeeping" class="screen">
+</section>
+<section id="exceptions" class="screen">
+</section>
+<section id="sync" class="screen">
+<div class="panel">
+<h2>Permanent historical archive</h2>
+<div class="sub">NCR MenuLink → Gallo Giro SQL Server → Employee records portal</div>
+<div class="health">
+<div>
+<span>ST_EmployeePayrollDay</span>
+<span class="tag">Sample feed</span>
+</div>
+<div>
+<span>ST_EmployeePunches</span>
+<span class="tag">Sample feed</span>
+</div>
+<div>
+<span>ST_Employees / ST_Jobs / ST_Sites</span>
+<span class="tag">Sample feed</span>
+</div>
+</div>
+<div class="syncbtn">
+<button class="primary" id="retry">Simulate final NCR delivery</button>
+<button class="primary" id="disconnect" style="background:#344256">Simulate disconnect NCR</button>
+<span class="sub" id="syncresult">Demo mode: archived records remain accessible when NCR is disconnected.</span>
+</div>
+<div class="notice">Production data availability, source export frequency and historical backfill must be confirmed with NCR. This demonstration does not connect to payroll systems or modify source tables.</div>
+</div>
+</section>
+<section class="panel tablepanel" id="records">
+<div class="panelhead">
+<div>
+<h2 id="tabletitle">Employee payroll records</h2>
+<div class="sub" id="tablehint">Select an employee to review the reported amounts.</div>
+</div>
+<input id="search" aria-label="Search employees" placeholder="Search name or ID…">
+</div>
+<div class="tablewrap">
+<table>
+<thead id="thead">
+</thead>
+<tbody id="tbody">
+</tbody>
+</table>
+</div>
+<div class="tablefoot" id="count">
+</div>
+</section>
+<div class="metafooter">Prototype only · All names, locations, amounts and operational statuses are illustrative. No live employee information is used. Payroll amounts are reporting values, not net pay or payment instructions.</div>
+</div>
+</main>
+</div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Employee details">
+<div class="drawerbody" id="drawerbody">
+</div>
+</div>
+<script defer src="./assets/demo-data.js">
+</script>
+<script defer src="./assets/app.js">
+</script>
+</body>
+</html>
